@@ -97,3 +97,117 @@ Stack trace:
 [21-Jun-2026 07:14:30 UTC] [Shipping] calc request lat=-6.9714888 lng=108.4342066 subtotal=3999000 distance=6.5245771342952
 [21-Jun-2026 07:14:30 UTC] [Shipping] matched zone id=2 name=Sekitar Kota (<15 km) base=10000 perKm=0 raw=10000
 [21-Jun-2026 07:14:30 UTC] [Shipping] cost final=10000
+[25-Nov-2026 11:49:21 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it.
+ in D:\laragon\www\piulcell\app\Core\Database.php:16
+Stack trace:
+#0 D:\laragon\www\piulcell\app\Core\Database.php(16): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 D:\laragon\www\piulcell\app\Core\Database.php(26): Database::pdo()
+#2 D:\laragon\www\piulcell\app\Core\Database.php(41): Database::q('SELECT COALESCE...', Array)
+#3 D:\laragon\www\piulcell\app\Core\Controller.php(89): Database::val('SELECT COALESCE...', Array)
+#4 D:\laragon\www\piulcell\app\Core\Controller.php(19): Controller->cartCount()
+#5 D:\laragon\www\piulcell\app\Core\Router.php(57): Controller->__construct()
+#6 D:\laragon\www\piulcell\app\Core\Router.php(30): Router->invoke('HomeController@...', Array)
+#7 D:\laragon\www\piulcell\public\index.php(46): Router->dispatch()
+#8 D:\laragon\www\piulcell\public\router.php(47): require('D:\\laragon\\www\\...')
+#9 {main}
+  thrown in D:\laragon\www\piulcell\app\Core\Database.php on line 16
+[25-Nov-2026 11:49:23 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it.
+ in D:\laragon\www\piulcell\app\Core\Database.php:16
+Stack trace:
+#0 D:\laragon\www\piulcell\app\Core\Database.php(16): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 D:\laragon\www\piulcell\app\Core\Database.php(26): Database::pdo()
+#2 D:\laragon\www\piulcell\app\Core\Database.php(41): Database::q('SELECT COALESCE...', Array)
+#3 D:\laragon\www\piulcell\app\Core\Controller.php(89): Database::val('SELECT COALESCE...', Array)
+#4 D:\laragon\www\piulcell\app\Core\Controller.php(19): Controller->cartCount()
+#5 D:\laragon\www\piulcell\app\Core\Router.php(35): Controller->__construct()
+#6 D:\laragon\www\piulcell\public\index.php(46): Router->dispatch()
+#7 D:\laragon\www\piulcell\public\router.php(47): require('D:\\laragon\\www\\...')
+#8 {main}
+  thrown in D:\laragon\www\piulcell\app\Core\Database.php on line 16
+[25-Nov-2026 11:49:51 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it.
+ in D:\laragon\www\piulcell\app\Core\Database.php:16
+Stack trace:
+#0 D:\laragon\www\piulcell\app\Core\Database.php(16): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 D:\laragon\www\piulcell\app\Core\Database.php(26): Database::pdo()
+#2 D:\laragon\www\piulcell\app\Core\Database.php(41): Database::q('SELECT COALESCE...', Array)
+#3 D:\laragon\www\piulcell\app\Core\Controller.php(89): Database::val('SELECT COALESCE...', Array)
+#4 D:\laragon\www\piulcell\app\Core\Controller.php(19): Controller->cartCount()
+#5 D:\laragon\www\piulcell\app\Core\Router.php(57): Controller->__construct()
+#6 D:\laragon\www\piulcell\app\Core\Router.php(30): Router->invoke('HomeController@...', Array)
+#7 D:\laragon\www\piulcell\public\index.php(46): Router->dispatch()
+#8 D:\laragon\www\piulcell\public\router.php(47): require('D:\\laragon\\www\\...')
+#9 {main}
+  thrown in D:\laragon\www\piulcell\app\Core\Database.php on line 16
+[25-Nov-2026 11:49:53 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it.
+ in D:\laragon\www\piulcell\app\Core\Database.php:16
+Stack trace:
+#0 D:\laragon\www\piulcell\app\Core\Database.php(16): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 D:\laragon\www\piulcell\app\Core\Database.php(26): Database::pdo()
+#2 D:\laragon\www\piulcell\app\Core\Database.php(41): Database::q('SELECT COALESCE...', Array)
+#3 D:\laragon\www\piulcell\app\Core\Controller.php(89): Database::val('SELECT COALESCE...', Array)
+#4 D:\laragon\www\piulcell\app\Core\Controller.php(19): Controller->cartCount()
+#5 D:\laragon\www\piulcell\app\Core\Router.php(35): Controller->__construct()
+#6 D:\laragon\www\piulcell\public\index.php(46): Router->dispatch()
+#7 D:\laragon\www\piulcell\public\router.php(47): require('D:\\laragon\\www\\...')
+#8 {main}
+  thrown in D:\laragon\www\piulcell\app\Core\Database.php on line 16
+[25-Nov-2026 11:50:59 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it.
+ in D:\laragon\www\piulcell\app\Core\Database.php:16
+Stack trace:
+#0 D:\laragon\www\piulcell\app\Core\Database.php(16): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 D:\laragon\www\piulcell\app\Core\Database.php(26): Database::pdo()
+#2 D:\laragon\www\piulcell\app\Core\Database.php(41): Database::q('SELECT COALESCE...', Array)
+#3 D:\laragon\www\piulcell\app\Core\Controller.php(89): Database::val('SELECT COALESCE...', Array)
+#4 D:\laragon\www\piulcell\app\Core\Controller.php(19): Controller->cartCount()
+#5 D:\laragon\www\piulcell\app\Core\Router.php(57): Controller->__construct()
+#6 D:\laragon\www\piulcell\app\Core\Router.php(30): Router->invoke('HomeController@...', Array)
+#7 D:\laragon\www\piulcell\public\index.php(46): Router->dispatch()
+#8 D:\laragon\www\piulcell\public\router.php(47): require('D:\\laragon\\www\\...')
+#9 {main}
+  thrown in D:\laragon\www\piulcell\app\Core\Database.php on line 16
+[25-Nov-2026 11:51:02 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it.
+ in D:\laragon\www\piulcell\app\Core\Database.php:16
+Stack trace:
+#0 D:\laragon\www\piulcell\app\Core\Database.php(16): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 D:\laragon\www\piulcell\app\Core\Database.php(26): Database::pdo()
+#2 D:\laragon\www\piulcell\app\Core\Database.php(41): Database::q('SELECT COALESCE...', Array)
+#3 D:\laragon\www\piulcell\app\Core\Controller.php(89): Database::val('SELECT COALESCE...', Array)
+#4 D:\laragon\www\piulcell\app\Core\Controller.php(19): Controller->cartCount()
+#5 D:\laragon\www\piulcell\app\Core\Router.php(35): Controller->__construct()
+#6 D:\laragon\www\piulcell\public\index.php(46): Router->dispatch()
+#7 D:\laragon\www\piulcell\public\router.php(47): require('D:\\laragon\\www\\...')
+#8 {main}
+  thrown in D:\laragon\www\piulcell\app\Core\Database.php on line 16
+[25-Nov-2026 11:52:04 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it.
+ in D:\laragon\www\piulcell\app\Core\Database.php:16
+Stack trace:
+#0 D:\laragon\www\piulcell\app\Core\Database.php(16): PDO->__construct('mysql:host=127....', 'root', '', Array)
+#1 D:\laragon\www\piulcell\app\Core\Database.php(26): Database::pdo()
+#2 D:\laragon\www\piulcell\app\Core\Database.php(41): Database::q('SELECT COALESCE...', Array)
+#3 D:\laragon\www\piulcell\app\Core\Controller.php(89): Database::val('SELECT COALESCE...', Array)
+#4 D:\laragon\www\piulcell\app\Core\Controller.php(19): Controller->cartCount()
+#5 D:\laragon\www\piulcell\app\Core\Router.php(57): Controller->__construct()
+#6 D:\laragon\www\piulcell\app\Core\Router.php(30): Router->invoke('HomeController@...', Array)
+#7 D:\laragon\www\piulcell\public\index.php(46): Router->dispatch()
+#8 D:\laragon\www\piulcell\public\router.php(47): require('D:\\laragon\\www\\...')
+#9 {main}
+  thrown in D:\laragon\www\piulcell\app\Core\Database.php on line 16
+[02-Dec-2026 04:36:52 UTC] [Shipping] calc request lat=-6.8041625 lng=108.4277596 subtotal=8998000 distance=19.763643997643
+[02-Dec-2026 04:36:52 UTC] [Shipping] matched zone id=3 name=Dalam Kota (<30 km) base=15000 perKm=0 raw=15000
+[02-Dec-2026 04:36:52 UTC] [Shipping] cost final=0
+[02-Dec-2026 04:39:36 UTC] [Shipping] calc request lat=-6.8041625 lng=108.4277596 subtotal=12997000 distance=19.763643997643
+[02-Dec-2026 04:39:36 UTC] [Shipping] matched zone id=3 name=Dalam Kota (<30 km) base=15000 perKm=0 raw=15000
+[02-Dec-2026 04:39:36 UTC] [Shipping] cost final=0
+[02-Dec-2026 05:02:30 UTC] [Shipping] calc request lat=-6.8041625 lng=108.4277596 subtotal=12997000 distance=19.763643997643
+[02-Dec-2026 05:02:30 UTC] [Shipping] matched zone id=3 name=Dalam Kota (<30 km) base=15000 perKm=0 raw=15000
+[02-Dec-2026 05:02:30 UTC] [Shipping] cost final=0
+[02-Dec-2026 05:02:33 UTC] [Shipping] calc request lat=-6.9759 lng=108.4847 subtotal=4999000 distance=1.1808851362474
+[02-Dec-2026 05:02:33 UTC] [Shipping] matched zone id=1 name=Lokal (<5 km) base=5000 perKm=0 raw=5000
+[02-Dec-2026 05:02:33 UTC] [Shipping] cost final=5000
+[02-Dec-2026 05:03:15 UTC] [Shipping] calc request lat=-6.8041625 lng=108.4277596 subtotal=3999000 distance=19.763643997643
+[02-Dec-2026 05:03:15 UTC] [Shipping] matched zone id=3 name=Dalam Kota (<30 km) base=15000 perKm=0 raw=15000
+[02-Dec-2026 05:03:15 UTC] [Shipping] cost final=15000
+[02-Dec-2026 05:03:33 UTC] PHP Warning:  Undefined variable $newCustomers in D:\laragon\www\piulcell\app\Views\owner\report_pdf.php on line 66
+[02-Dec-2026 05:04:27 UTC] [Shipping] calc request lat=-6.8041625 lng=108.4277596 subtotal=12997000 distance=19.763643997643
+[02-Dec-2026 05:04:27 UTC] [Shipping] matched zone id=3 name=Dalam Kota (<30 km) base=15000 perKm=0 raw=15000
+[02-Dec-2026 05:04:27 UTC] [Shipping] cost final=0

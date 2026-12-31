@@ -168,8 +168,16 @@ class AdminVouchersController extends AdminBaseController {
     }
     public function create() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $code = strtoupper(trim((string) $this->input('code')));
+            if ($code === '') {
+                $this->flash('danger', 'Kode voucher wajib diisi.'); $this->redirect('/admin/vouchers/create');
+            }
+            if (Database::row("SELECT id FROM vouchers WHERE code=?", [$code])) {
+                $this->flash('danger', 'Kode voucher ' . $code . ' sudah digunakan. Gunakan kode lain.');
+                $this->redirect('/admin/vouchers/create');
+            }
             Database::insert('vouchers', [
-                'code' => strtoupper($this->input('code')), 'name' => $this->input('name'),
+                'code' => $code, 'name' => $this->input('name'),
                 'type' => $this->input('type'), 'value' => (float)$this->input('value'),
                 'min_purchase' => (float)$this->input('min_purchase'),
                 'max_discount' => $this->input('max_discount') ? (float)$this->input('max_discount') : null,

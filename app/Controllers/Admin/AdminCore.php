@@ -90,8 +90,10 @@ class AdminProductsController extends AdminBaseController {
     }
 
     public function delete($id) {
-        Database::delete('products', 'id=?', [(int)$id]);
-        $this->flash('success', 'Produk dihapus.');
+        // Soft delete: produk dinonaktifkan agar riwayat pesanan tetap utuh
+        Database::update('products', ['is_active' => 0], 'id=?', [(int)$id]);
+        Database::update('product_variants', ['is_active' => 0], 'product_id=?', [(int)$id]);
+        $this->flash('success', 'Produk dinonaktifkan dan tidak lagi tampil di katalog.');
         $this->redirect('/admin/products');
     }
 
@@ -173,8 +175,14 @@ class AdminProductsController extends AdminBaseController {
     private function handleUpload(string $field, string $folder): ?string {
         if (empty($_FILES[$field]['tmp_name'])) return null;
         $ext = strtolower(pathinfo($_FILES[$field]['name'], PATHINFO_EXTENSION));
-        if (!in_array($ext, ['jpg','jpeg','png','webp','gif','svg'])) return null;
-        if ($_FILES[$field]['size'] > 5 * 1024 * 1024) return null;
+        if (!in_array($ext, ['jpg','jpeg','png','webp','gif','svg'])) {
+            $this->flash('warning', 'Format gambar tidak didukung (gunakan JPG, PNG, WEBP, GIF, atau SVG).');
+            return null;
+        }
+        if ($_FILES[$field]['size'] > 3 * 1024 * 1024) {
+            $this->flash('warning', 'Ukuran gambar melebihi batas 3 MB, gambar tidak diunggah.');
+            return null;
+        }
         $fname = $folder . '_' . time() . '_' . random_int(1000, 9999) . '.' . $ext;
         $dest = BASE_PATH . '/uploads/' . $folder . '/' . $fname;
         if (!is_dir(dirname($dest))) mkdir(dirname($dest), 0777, true);

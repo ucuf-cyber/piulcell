@@ -5,11 +5,30 @@ class AuthController extends Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($this->input('email', ''));
             $password = (string) $this->input('password', '');
-            $user = Database::row("SELECT * FROM users WHERE email=? AND is_active=1", [$email]);
-            if (!$user || !password_verify($password, $user['password'])) {
-                $this->flash('danger', 'Email atau password salah.');
+
+            // Batasi percobaan login: 5x gagal -> akun dikunci sementara 5 menit (per sesi)
+            $maxAttempts = 5; $lockSeconds = 300;
+            $attempts = $_SESSION['login_attempts'] ?? ['count' => 0, 'locked_until' => 0];
+            if ($attempts['locked_until'] > time()) {
+                $sisa = (int) ceil(($attempts['locked_until'] - time()) / 60);
+                $this->flash('danger', 'Terlalu banyak percobaan login gagal. Coba lagi dalam ' . $sisa . ' menit.');
                 $this->redirect('/login');
             }
+
+            $user = Database::row("SELECT * FROM users WHERE email=? AND is_active=1", [$email]);
+            if (!$user || !password_verify($password, $user['password'])) {
+                $attempts['count']++;
+                if ($attempts['count'] >= $maxAttempts) {
+                    $attempts = ['count' => 0, 'locked_until' => time() + $lockSeconds];
+                    $_SESSION['login_attempts'] = $attempts;
+                    $this->flash('danger', 'Login gagal ' . $maxAttempts . ' kali. Akun dikunci sementara selama 5 menit.');
+                    $this->redirect('/login');
+                }
+                $_SESSION['login_attempts'] = $attempts;
+                $this->flash('danger', 'Email atau password salah. Sisa percobaan: ' . ($maxAttempts - $attempts['count']) . '.');
+                $this->redirect('/login');
+            }
+            unset($_SESSION['login_attempts']);
             $_SESSION['user_id'] = (int) $user['id'];
             $this->flash('success', 'Selamat datang, ' . $user['name'] . '!');
             $redirect = $_SESSION['redirect_after_login'] ?? null;
